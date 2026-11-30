@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guion de exposición · Estacionamiento Inteligente</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --blue:#1f4ed8; --blue-d:#0f2a72; --blue-l:#e9efff;
+    --yellow:#f5c518; --yellow-d:#7a5a00; --yellow-l:#fff6d2;
+    --ink:#0a1730; --muted:#586888; --line:rgba(10,23,48,.1);
+  }
+  html{background:#e9eef8}
+  body{
+    font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;
+  }
+  .doc{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0 60px}
+  .page{
+    position:relative;width:210mm;height:297mm;overflow:hidden;flex:0 0 auto;
+    padding:14mm 15mm 17mm;background:
+      radial-gradient(520px 300px at 0% -8%, #e3ecff 0%, rgba(227,236,255,0) 62%),
+      radial-gradient(460px 300px at 104% 108%, #fff2c4 0%, rgba(255,242,196,0) 62%),
+      #fff;
+    box-shadow:0 24px 60px -30px rgba(10,23,48,.4);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .page::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue) 0 50%,var(--yellow) 50% 100%)}
+  .page-body{z-index:2;height:100%;display:flex;flex-direction:column}
+
+  /* header */
+  .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:5mm;flex:0 0 auto}
+  .ph .k{font-size:7.5pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:6px}
+  .ph .k i{width:5px;height:5px;border-radius:50%;background:var(--yellow)}
+  .ph .p{font-size:7.5pt;letter-spacing:.16em;color:#98a4bc;font-weight:700}
+  .ph .p b{color:var(--ink);font-size:9pt}
+  h2{font-size:19pt;line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-top:2mm}
+  .rule{display:flex;gap:4px;margin-top:2.5mm}
+  .rule i{height:3px;width:34px;border-radius:2px}
+  .rule i:first-child{background:var(--blue)}
+  .rule i:last-child{background:var(--yellow)}
+
+  .lead{font-size:9.5pt;line-height:1.5;color:var(--muted)}
+  .small{font-size:8pt;line-height:1.45;color:var(--muted)}
+  .hl{color:var(--blue);font-weight:700}
+
+  /* cover */
+  .cover{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+  .cover-top{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{width:42px;height:42px;object-fit:contain}
+  .brand .t{font-size:7.5pt;line-height:1.4;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--blue-d)}
+  .brand .t span{display:block;color:#8492ac;font-size:6.5pt;letter-spacing:.12em}
+  .tag{font-size:7.5pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(31,78,216,.25);border-radius:999px;padding:6px 12px;background:rgba(233,239,255,.7)}
+  .cover-mid{padding:6mm 0}
+  .cover-mid .eyebrow{font-size:8pt;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:7px;margin-bottom:6mm}
+  .cover-mid .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(245,197,24,.22)}
+  .cover-mid h1{font-size:40pt;line-height:.98;letter-spacing:-.045em;font-weight:800}
+  .cover-mid h1 span{position:relative;white-space:nowrap;z-index:1}
+  .cover-mid h1 span::after{content:"";position:absolute;left:-2px;right:-2px;bottom:4px;height:12px;background:var(--yellow);opacity:.55;z-index:-1;border-radius:3px}
+  .cover-mid p{font-size:11pt;line-height:1.5;color:var(--muted);max-width:135mm;margin-top:5mm}
+  .cover-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6mm}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);font-size:7.5pt;font-weight:650;color:var(--blue-d)}
+  .chip.y{background:var(--yellow-l);border-color:#f5e2a0;color:#6b4d00}
+  .cover-bottom{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:stretch}
+  .glass{background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(243,247,255,.8) 60%,rgba(255,251,236,.78));border:1px solid var(--line);border-radius:5mm;box-shadow:0 8px 22px -18px rgba(10,23,48,.6)}
+  .meta{padding:5mm 6mm}
+  .meta .lbl{font-size:6.5pt;letter-spacing:.18em;text-transform:uppercase;color:#98a4bc;font-weight:700;margin-bottom:2mm}
+  .meta b{display:block;font-size:10pt}
+  .meta span{display:block;font-size:8pt;color:var(--muted);margin-top:1mm}
+  .people{padding:5mm 6mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm}
+  .people div b{font-size:8.5pt;display:block}
+  .people div span{font-size:7pt;color:#93a0ba;font-variant-numeric:tabular-nums;display:block;margin-top:.8mm}
+
+  /* sections */
+  .sec{flex:1;display:flex;flex-direction:column;gap:4mm;min-height:0;margin-top:4mm}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+  .card{padding:4mm 5mm;border-radius:4mm;background:rgba(255,255,255,.9);border:1px solid var(--line);box-shadow:0 6px 16px -14px rgba(10,23,48,.5)}
+  .card h4{font-size:9pt;margin-bottom:1.5mm;letter-spacing:-.01em}
+  .card p{font-size:7.8pt;line-height:1.45;color:var(--muted)}
+
+  /* table */
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:7.8pt}
+  th{text-align:left;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:#93a0ba;font-weight:700;padding:0 3mm 2mm;border-bottom:1px solid var(--line)}
+  td{padding:2.2mm 3mm;border-bottom:1px solid rgba(10,23,48,.06);vertical-align:top;line-height:1.35}
+  tr:last-child td{border-bottom:0}
+  td b{font-size:8pt}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;padding:1mm 2.2mm;border-radius:2mm;background:var(--blue-l);color:var(--blue);font-size:6.8pt;font-weight:800}
+  .pill.y{background:var(--yellow-l);color:var(--yellow-d)}
+
+  /* script blocks */
+  .slide-block{display:flex;align-items:center;gap:4mm;padding:4mm 0;border-bottom:1px solid rgba(10,23,48,.08);flex:1}
+  .slide-block:last-child{border-bottom:0}
+  .sb-n{flex:0 0 16mm}
+  .sb-n{display:flex;flex-direction:column;align-items:flex-start;gap:1.5mm}
+  .sb-n b{width:9mm;height:9mm;border-radius:2.5mm;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:8.5pt}
+  .sb-n.y b{background:var(--yellow);color:#3b2c00}
+  .sb-n span{font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:#9aa6bd;font-weight:700;white-space:nowrap}
+  .sb-t{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .sb-t h3{font-size:9.8pt;letter-spacing:-.01em;margin-bottom:1mm;display:flex;align-items:center;gap:2.5mm;flex-wrap:wrap}
+  .who{display:inline-flex;align-items:center;gap:1.5mm;font-size:6.2pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:1mm 2.4mm;border-radius:999px;background:var(--blue-l);color:var(--blue);white-space:nowrap}
+  .who::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.8}
+  .who.y{background:var(--yellow-l);color:#7a5a00}
+  .who.n{background:#eef2f9;color:#4a5a78}
+  .sb-t .say{font-size:9.1pt;line-height:1.55;color:#26344f}
+  .sb-t .say b{color:var(--blue)}
+  .sb-t .tip{font-size:7pt;color:#8b97b0;margin-top:1.5mm;border-left:2px solid var(--yellow);padding-left:2.5mm}
+
+  /* Q&A */
+  .qa{display:flex;flex-direction:column;gap:3mm;flex:1;min-height:0;justify-content:space-between}
+  .q{border-left:3px solid var(--blue);padding:2mm 0 2mm 3.5mm;background:linear-gradient(90deg,rgba(233,239,255,.5),rgba(255,255,255,0))}
+  .q.y{border-left-color:var(--yellow);background:linear-gradient(90deg,rgba(255,246,210,.55),rgba(255,255,255,0))}
+  .q .qt{font-size:8.6pt;font-weight:750;line-height:1.3;display:flex;gap:2mm}
+  .q .qt i{font-style:normal;color:var(--blue);font-weight:800}
+  .q.y .qt i{color:#a97d00}
+  .q .qa-a{font-size:7.8pt;line-height:1.42;color:#3c4a66;margin-top:1mm}
+  .q .qa-a b{color:var(--ink)}
+
+  /* glossary */
+  .glos{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 5mm;flex:1;align-content:start}
+  .term{padding:3.2mm 0;border-bottom:1px solid rgba(10,23,48,.07)}
+  .term b{font-size:9pt;color:var(--blue-d)}
+  .term b em{font-style:normal;color:#93a0ba;font-weight:600;font-size:7pt}
+  .term p{font-size:7.8pt;line-height:1.45;color:#4b5a76;margin-top:.9mm}
+  .term.y b{color:#7a5a00}
+
+  .compact td{padding:1.75mm 3mm}
+  .compact th{padding:0 3mm 1.5mm}
+
+  /* callout */
+  .callout{padding:4mm 5mm;border-radius:4mm;background:linear-gradient(150deg,rgba(31,78,216,.06),rgba(255,246,210,.55));border:1px solid rgba(31,78,216,.16);flex:0 0 auto}
+  .callout h4{font-size:9pt;margin-bottom:1.5mm}
+  .callout p{font-size:8pt;line-height:1.45;color:#3c4a66}
+
+  .big-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+  .bn{padding:3mm;border-radius:3.5mm;background:rgba(255,255,255,.92);border:1px solid var(--line)}
+  .bn b{display:block;font-size:17pt;letter-spacing:-.04em;font-weight:800;line-height:1}
+  .bn span{display:block;font-size:6.5pt;letter-spacing:.08em;text-transform:uppercase;color:#8b97b0;margin-top:1.5mm;font-weight:650}
+
+  .footer{position:absolute;left:15mm;right:15mm;bottom:6mm;display:flex;justify-content:space-between;font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:#a3aec4;z-index:2}
+  .footer b{color:var(--blue);font-weight:700}
+
+  /* screen + print */
+  @media screen and (max-width:840px){ .doc{zoom:var(--zoom,1)} }
+  @page{size:A4;margin:0}
+  @media print{
+    html,body{background:#fff}
+    .doc{display:block;padding:0;gap:0;zoom:1 !important}
+    .page{width:210mm;height:297mm;margin:0;box-shadow:none;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- ================= P1 PORTADA ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="cover">
+      <div class="cover-top">
+        <div class="brand">
+          <img src="assets/utp.png" alt="UTP">
+          <div class="t">Universidad Tecnológica de Panamá
+            <span>Facultad de Ingeniería de Sistemas Computacionales</span>
+          </div>
+        </div>
+        <div class="tag">Guion de exposición</div>
+      </div>
+
+      <div class="cover-mid">
+        <div class="eyebrow"><i></i>Proyecto semestral · Sistemas Embebidos</div>
+        <h1>Guion, preguntas<br>y <span>glosario</span></h1>
+        <p>Todo lo que necesitás para exponer el estacionamiento de tres plazas: qué decir en cada diapositiva, cuánto durar y cómo responder cuando el profesor aprieta.</p>
+        <div class="cover-chips">
+          <span class="chip">12 diapositivas</span>
+          <span class="chip">~9 minutos</span>
+          <span class="chip y">24 preguntas difíciles</span>
+          <span class="chip y">Glosario: TRIG, ECHO, PWM</span>
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="glass meta">
+          <div class="lbl">Proyecto</div>
+          <b>Sistema de control de estacionamiento</b>
+          <span>Sensores ultrasónicos, barrera automática y panel web Parko</span>
+          <div class="lbl" style="margin-top:4mm">Profesor</div>
+          <b style="font-size:9pt">Eloy Lezcano</b>
+          <span>II Semestre 2026 · Ciudad de Panamá</span>
+        </div>
+        <div class="glass people">
+          <div><b>Magdalena González</b><span>4-819-1590</span></div>
+          <div><b>Jair Jiménez</b><span>4-835-1794</span></div>
+          <div><b>Pedro Valdés</b><span>4-839-1747</span></div>
+          <div><b>Zaid Morales</b><span>4-827-2397</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= P2 CÓMO EXPONER ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Cómo usar este guion</div>
+      <div class="p"><b>02</b> / 12</div>
+    </div>
+    <h2>La exposición en 9 minutos</h2>
+    <div class="rule"><i></i><i></i></div>
+
+    <div class="sec" style="gap:4mm">
+      <p class="lead">El guion no se lee palabra por palabra. Es una base para saber qué decir y en qué orden. Cada bloque trae el texto sugerido, el tiempo y quién habla: <b>Jair</b> lleva las diapositivas más largas, <b>Magdalena</b> y <b>Pedro</b> las más cortas, y <b>Zaid</b> las técnicas con apoyo de Magdalena.</p>
+
+      <div class="grid3">
+        <div class="card"><h4>Antes de empezar</h4><p>Probar la maqueta, abrir Parko, conectar el COM y dejar el monitor serial listo. Tener un carrito a mano.</p></div>
+        <div class="card"><h4>Mientras hablás</h4><p>Señalá la parte de la maqueta que mencionás. No tapes la pantalla y no leas la diapositiva completa.</p></div>
+        <div class="card"><h4>Si algo falla</h4><p>Seguí con la explicación. Si la barrera no responde, usá el comando <b>t</b> o el modo manual de Parko.</p></div>
+      </div>
+
+      <div class="glass" style="padding:3mm 5mm;flex:0 0 auto">
+        <table class="compact" style="font-size:7.4pt">
+          <thead><tr><th style="width:9mm">#</th><th>Diapositiva</th><th style="width:37mm">Quién habla</th><th style="width:16mm">Tiempo</th><th style="width:20mm">Acumulado</th></tr></thead>
+          <tbody>
+            <tr><td class="num">01</td><td><b>Portada</b></td><td><span class="who">Jair</span></td><td class="num">0:30</td><td class="num">0:30</td></tr>
+            <tr><td class="num">02</td><td><b>El proyecto</b></td><td><span class="who y">Magdalena</span></td><td class="num">0:45</td><td class="num">1:15</td></tr>
+            <tr><td class="num">03</td><td><b>Objetivos</b></td><td><span class="who">Zaid</span></td><td class="num">0:30</td><td class="num">1:45</td></tr>
+            <tr><td class="num">04</td><td><b>Arquitectura</b></td><td><span class="who">Jair</span></td><td class="num">0:50</td><td class="num">2:35</td></tr>
+            <tr><td class="num">05</td><td><b>Componentes</b></td><td><span class="who y">Pedro</span></td><td class="num">0:40</td><td class="num">3:15</td></tr>
+            <tr><td class="num">06</td><td><b>Pines</b></td><td><span class="who y">Magdalena</span></td><td class="num">0:40</td><td class="num">3:55</td></tr>
+            <tr><td class="num">07</td><td><b>Lógica</b></td><td><span class="who">Jair</span></td><td class="num">1:00</td><td class="num">4:55</td></tr>
+            <tr><td class="num">08</td><td><b>Maqueta</b></td><td><span class="who y">Pedro</span></td><td class="num">0:35</td><td class="num">5:30</td></tr>
+            <tr><td class="num">09</td><td><b>Montaje</b></td><td><span class="who">Zaid</span></td><td class="num">0:35</td><td class="num">6:05</td></tr>
+            <tr><td class="num">10</td><td><b>Panel Parko</b></td><td><span class="who">Jair</span></td><td class="num">0:45</td><td class="num">6:50</td></tr>
+            <tr><td class="num">11</td><td><b>Pruebas</b></td><td><span class="who">Zaid</span> <span class="who y">Magdalena</span></td><td class="num">0:40</td><td class="num">7:30</td></tr>
+            <tr><td class="num">12</td><td><b>Conclusiones</b></td><td><span class="who">Jair</span></td><td class="num">0:40</td><td class="num">8:10</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;gap:4mm;margin-top:3mm;flex-wrap:wrap">
+          <span class="small"><b style="color:var(--blue)">Jair:</b> 1, 4, 7, 10 y cierre · 3:45 hablando</span>
+          <span class="small"><b style="color:#7a5a00">Magdalena:</b> 2 y 6 · apoyo en 11</span>
+          <span class="small"><b style="color:#4a5a78">Pedro:</b> 5 y 8 · 1:15</span>
+          <span class="small"><b style="color:var(--blue)">Zaid:</b> 3, 9 y 11 · preguntas técnicas</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h4>Regla de oro</h4>
+        <p>Si te quedás sin tiempo, recortá las diapositivas 5 y 9. Nunca recortes la 7 (lógica) ni la 10 (panel): ahí está lo que diferencia el proyecto de una maqueta bonita.</p>
+      </div>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>02 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P3 GUION 1-3 ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Guion · diapositivas 1 a 3</div>
+      <div class="p"><b>03</b> / 12</div>
+    </div>
+    <h2>Abrir: qué es y para qué sirve</h2>
+    <div class="rule"><i></i><i></i></div>
+
+    <div class="sec" style="gap:0">
+      <div class="slide-block">
+        <div class="sb-n"><b>01</b><span>0:30</span></div>
+        <div class="sb-t">
+          <h3>Portada <span class="who">Jair</span></h3>
+          <p class="say">“Buenos días. Somos Magdalena, Jair, Pedro y Zaid, y les presentamos nuestro proyecto de Sistemas Embebidos: un estacionamiento de tres plazas controlado con Arduino. La idea era que el sistema decida solo si deja entrar un carro, sin que nadie tenga que abrir la barrera. En la maqueta van a ver los sensores, la barrera y los LED funcionando.”</p>
+          <p class="tip">No leas los nombres de la pantalla. Mirá al profesor y decí el nombre del proyecto una sola vez, claro.</p>
+        </div>
+      </div>
+
+      <div class="slide-block">
+        <div class="sb-n y"><b>02</b><span>0:45</span></div>
+        <div class="sb-t">
+          <h3>El proyecto <span class="who y">Magdalena</span></h3>
+          <p class="say">“El estacionamiento tiene tres plazas. En la entrada hay un sensor ultrasónico que detecta el carro y un servo que levanta la barrera, pero solo si queda espacio. En la salida hay otro sensor que libera la plaza cuando el carro se va. Dos LED avisan el estado: blanco si hay espacio, rojo si está lleno. El Arduino lleva la cuenta y la manda por USB a la página Parko, que muestra todo en vivo. La maqueta es de cartón y se probó con carritos de juguete.”</p>
+          <p class="tip">Señalá la entrada, la salida y los LED mientras hablás. Son tres puntos y el profesor sigue tu mano.</p>
+        </div>
+      </div>
+
+      <div class="slide-block">
+        <div class="sb-n"><b>03</b><span>0:30</span></div>
+        <div class="sb-t">
+          <h3>Objetivos <span class="who">Zaid</span></h3>
+          <p class="say">“El objetivo general fue construir y programar el sistema completo. Los específicos son cinco: detectar con dos HC-SR04, controlar la barrera con un servo, avisar con LED, enviar el conteo por serial a la web y armar la maqueta para probarlo. Los cinco se cumplieron; el que más nos costó fue la comunicación con la página.”</p>
+          <p class="tip">Decir “el que más nos costó” suena honesto y te abre la puerta para contar una dificultad real si preguntan.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:4mm">
+      <h4>Transición a la diapositiva 4</h4>
+      <p>“Ya que saben qué hace, veamos cómo viaja la información por dentro.”</p>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>03 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P4 GUION 4-6 ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Guion · diapositivas 4 a 6</div>
+      <div class="p"><b>04</b> / 12</div>
+    </div>
+    <h2>Hardware: cómo está armado</h2>
+    <div class="rule"><i></i><i></i></div>
+
+    <div class="sec" style="gap:0">
+      <div class="slide-block">
+        <div class="sb-n"><b>04</b><span>0:50</span></div>
+        <div class="sb-t">
+          <h3>Arquitectura <span class="who">Jair</span></h3>
+          <p class="say">“Así viaja la información. El sensor mide, el Arduino decide, el servo y los LED actúan, y el mismo dato sale por USB al panel. La regla es simple: hay carro cuando el sensor mide entre 2 y 20 centímetros en tres lecturas seguidas. Esa confirmación evita que un ruido abra la barrera. El panel no inventa nada: lee la misma línea que el Arduino imprime por serial.”</p>
+          <p class="tip">Recorré el diagrama con el dedo de izquierda a derecha. Es la diapositiva que más ayuda a entender todo lo demás.</p>
+        </div>
+      </div>
+
+      <div class="slide-block">
+        <div class="sb-n y"><b>05</b><span>0:40</span></div>
+        <div class="sb-t">
+          <h3>Componentes <span class="who y">Pedro</span></h3>
+          <p class="say">“Los materiales son los de la tabla. Lo importante es que todo se alimenta y se comunica por el mismo USB. El servo es un TowerPro micro; los sensores son HC-SR04; y cada LED lleva su resistencia para limitar la corriente. La maqueta es de cartón forrado y los carritos son de juguete, a escala.”</p>
+          <p class="tip">Si preguntan por la resistencia, decí que es para que el LED no se queme: sin ella la corriente no está limitada.</p>
+        </div>
+      </div>
+
+      <div class="slide-block">
+        <div class="sb-n"><b>06</b><span>0:40</span></div>
+        <div class="sb-t">
+          <h3>Asignación de pines <span class="who y">Magdalena</span></h3>
+          <p class="say">“Los pines están definidos al inicio del programa. Entrada en D8 y D9, salida en D7 y D6. Cada sensor usa dos pines: uno para disparar la medición y otro para leer el eco. El servo va en D5 porque necesita PWM. El LED rojo quedó en A0 y el blanco en D3. El servo se configuró con pulsos de 450 a 2400 microsegundos para que la barrera baje completa.”</p>
+          <p class="tip">Aclaración útil: A0 también funciona como pin digital. No es una entrada analógica obligatoria.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:4mm">
+      <h4>Transición a la diapositiva 7</h4>
+      <p>“Con el hardware claro, pasemos a lo que realmente decide: el programa.”</p>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>04 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P5 GUION 7-9 ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Guion · diapositivas 7 a 9</div>
+      <div class="p"><b>05</b> / 12</div>
+    </div>
+    <h2>La lógica y la maqueta</h2>
+    <div class="rule"><i></i><i></i></div>
+
+    <div class="sec" style="gap:0">
+      <div class="slide-block">
+        <div class="sb-n y"><b>07</b><span>1:00</span></div>
+        <div class="sb-t">
+          <h3>Lógica del programa <span class="who">Jair</span></h3>
+          <p class="say">“Este es el corazón del programa. Primero detecta, luego decide la entrada, después la salida, y al final aplica protecciones. Si hay espacio, abre; si no, manda ‘Lleno: 0 de 3’. El carro se cuenta cuando termina de pasar, no cuando llega, y la barrera cierra dos segundos después. Las protecciones son las que evitan errores: cinco segundos de bloqueo después de contar, cuatro segundos para ignorar un objeto fijo y quince para cerrar si se quedó abierta.”</p>
+          <p class="tip">Si te preguntan por qué contar al final: porque así el carro ya está adentro y no contás uno que se asomó y se devolvió.</p>
+        </div>
+      </div>
+
+      <div class="slide-block">
+        <div class="sb-n"><b>08</b><span>0:35</span></div>
+        <div class="sb-t">
+          <h3>Maqueta <span class="who y">Pedro</span></h3>
+          <p class="say">“La maqueta es de cartón forrado con cinta de peligro. Tiene las tres plazas, la caseta de entrada con el servo y la de salida. Los carritos son de juguete y se probaron pasándolos a menos de 20 centímetros del sensor. La caja representa el estacionamiento completo, no solo la entrada.”</p>
+          <p class="tip">Mostrá el cartel de ESTACIONAMIENTO y las divisiones. Son detalles que hacen creíble la escala.</p>
+        </div>
+      </div>
+
+      <div class="slide-block">
+        <div class="sb-n y"><b>09</b><span>0:35</span></div>
+        <div class="sb-t">
+          <h3>Montaje electrónico <span class="who">Zaid</span></h3>
+          <p class="say">“Toda la electrónica está al centro para que los cables lleguen cortos a las dos casetas. La placa va sobre cartón forrado con aluminio, conectada por USB a la computadora. El sensor se ve de frente: esos dos cilindros son el emisor y el receptor. Uno manda el pulso de ultrasonido y el otro espera el eco.”</p>
+          <p class="tip">No digas “el aluminio aísla”. El aluminio es la base; no cumplió una función eléctrica en el proyecto.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:4mm">
+      <h4>Transición a la diapositiva 10</h4>
+      <p>“Y todo eso se ve en la página que hicimos, que se llama Parko.”</p>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>05 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P6 GUION 10-12 ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Guion · diapositivas 10 a 12</div>
+      <div class="p"><b>06</b> / 12</div>
+    </div>
+    <h2>Cerrar: panel, pruebas y conclusiones</h2>
+    <div class="rule"><i></i><i></i></div>
+
+    <div class="sec" style="gap:0">
+      <div class="slide-block">
+        <div class="sb-n"><b>10</b><span>0:45</span></div>
+        <div class="sb-t">
+          <h3>Panel Parko <span class="who">Jair</span></h3>
+          <p class="say">“Parko es la página que hicimos en HTML. Se conecta al puerto COM a 9600 baudios y lee los mensajes del Arduino: espacios libres, entrada contada y salida contada. Con eso actualiza las tarjetas y el mapa de las tres plazas. También tiene botones para registrar entradas y salidas a mano, para probar sin la maqueta.”</p>
+          <p class="tip">Si podés, hacé una entrada en vivo mientras hablás. Ver el número cambiar vale más que explicarlo.</p>
+        </div>
+      </div>
+
+      <div class="slide-block">
+        <div class="sb-n y"><b>11</b><span>0:40</span></div>
+        <div class="sb-t">
+          <h3>Pruebas <span class="who">Zaid</span> <span class="who y">Magdalena</span></h3>
+          <p class="say">“Para probar sin pasar carros, el programa tiene comandos de una letra. ‘d’ muestra las distancias, ‘r’ reinicia, ‘f’ llena el estacionamiento, ‘t’ mueve la barrera, ‘l’ prende los LED y ‘c’ recalibra. La tabla de la derecha es el comportamiento esperado en cada situación: con plazas abre, con cero no abre, y si el carro sale se libera la plaza.”</p>
+          <p class="tip">Tené el monitor serial abierto con los comandos a la vista. Si el profesor pide una prueba, la hacés en segundos.</p>
+        </div>
+      </div>
+
+      <div class="slide-block">
+        <div class="sb-n"><b>12</b><span>0:40</span></div>
+        <div class="sb-t">
+          <h3>Conclusiones y cierre <span class="who">Jair</span></h3>
+          <p class="say">“En conclusión, el sistema cuenta, decide y comunica. Lo que más cuidamos fue evitar falsos conteos y no forzar el servo. Como mejora, guardaríamos el contador en memoria para que no se pierda si se reinicia la placa. Gracias, quedamos atentos a sus preguntas.”</p>
+          <p class="tip">Terminá mirando al profesor, no a la pantalla. La última frase se dice de memoria.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:4mm">
+      <h4>Si te quedás en blanco</h4>
+      <p>Volvé siempre a la misma idea: <b>el sensor mide, el Arduino cuenta y decide, y el panel muestra lo mismo que los LED</b>. Con esa frase podés retomar cualquier diapositiva.</p>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>06 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P7 PREGUNTAS HARDWARE ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Preguntas difíciles · hardware</div>
+      <div class="p"><b>07</b> / 12</div>
+    </div>
+    <h2>Si el profesor va al detalle físico</h2>
+    <div class="rule"><i></i><i></i></div>
+    <p class="small" style="margin-top:3mm"><b style="color:var(--blue)">Responde:</b> Zaid &nbsp;·&nbsp; <b style="color:#7a5a00">Apoyo:</b> Magdalena</p>
+
+    <div class="qa" style="margin-top:5mm">
+      <div class="q"><div class="qt"><i>01</i>¿Qué significa TRIG y qué hace exactamente?</div><div class="qa-a"><b>Trigger</b> significa disparo. Es la orden de arranque: el Arduino pone TRIG en alto durante 10 microsegundos y el sensor emite el pulso ultrasónico. Sin ese pulso no hay medición.</div></div>
+
+      <div class="q y"><div class="qt"><i>02</i>¿Y ECHO? ¿Cómo se convierte en centímetros?</div><div class="qa-a">ECHO es la respuesta: se pone en alto mientras el sonido va y vuelve. Medimos ese tiempo con <b>pulseIn</b> y lo dividimos entre 58. El sonido viaja a 343 m/s, o 0.0343 cm/µs; como el recorrido es de ida y vuelta, la distancia es tiempo ÷ 58.3.</div></div>
+
+      <div class="q"><div class="qt"><i>03</i>¿Qué precisión tiene el HC-SR04?</div><div class="qa-a">El fabricante declara unos 3 mm, pero depende del ángulo, la temperatura y la superficie. Nosotros no usamos la distancia exacta: solo presencia entre 2 y 20 cm, así que el error no afecta la decisión.</div></div>
+
+      <div class="q y"><div class="qt"><i>04</i>¿Por qué no usaron un sensor infrarrojo o un switch?</div><div class="qa-a">El ultrasónico no necesita contacto y detecta el carro antes de que toque la barrera. Un haz infrarrojo también servía, pero el HC-SR04 ya estaba en el kit y nos daba un rango útil de 20 cm.</div></div>
+
+      <div class="q"><div class="qt"><i>05</i>¿El servo se alimenta del Arduino? ¿No es mucho consumo?</div><div class="qa-a">Sí, del 5 V del USB. Un micro servo consume poco en vacío, pero al moverse puede pedir más corriente. En una versión real usaríamos fuente externa con GND común para no cargar el regulador.</div></div>
+
+      <div class="q y"><div class="qt"><i>06</i>¿Por qué desconectan el servo después de moverlo?</div><div class="qa-a">Porque si queda conectado, el Arduino le sigue mandando pulsos y el servo vibra y se calienta. Con <b>detach</b> se queda quieto, no zumba y consume menos. Es una decisión de desgaste, no de ahorro de pines.</div></div>
+
+      <div class="q"><div class="qt"><i>07</i>¿Por qué el LED rojo está en A0?</div><div class="qa-a">A0 también se puede usar como digital, es el pin 14. Lo elegimos por disponibilidad y para dejar libres los PWM. En el código se declara como salida normal, no como entrada analógica.</div></div>
+
+      <div class="q y"><div class="qt"><i>08</i>¿Qué pasa si el servo se traba o el carro lo golpea?</div><div class="qa-a">El servo fuerza y consume más corriente; el regulador del Arduino podría reiniciarse. No tenemos protección de corriente. La barrera es liviana y el cierre espera dos segundos justamente para que el carro termine de pasar.</div></div>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>07 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P8 PREGUNTAS SOFTWARE ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Preguntas difíciles · programa y lógica</div>
+      <div class="p"><b>08</b> / 12</div>
+    </div>
+    <h2>Si el profesor va al código</h2>
+    <div class="rule"><i></i><i></i></div>
+    <p class="small" style="margin-top:3mm"><b style="color:var(--blue)">Responde:</b> Jair &nbsp;·&nbsp; <b style="color:#7a5a00">Apoyo:</b> Zaid</p>
+
+    <div class="qa" style="margin-top:5mm">
+      <div class="q"><div class="qt"><i>01</i>¿Por qué tres lecturas y no una?</div><div class="qa-a">Una lectura sola puede fallar por ruido o por un eco. Tres seguidas confirman que el objeto está realmente ahí. Es un filtro sencillo, sin librerías, y suficiente para la velocidad de un carrito.</div></div>
+
+      <div class="q y"><div class="qt"><i>02</i>¿Por qué bloquear el sensor cinco segundos?</div><div class="qa-a">Para que el mismo carro no se cuente dos veces mientras termina de pasar. El sensor no vuelve a contar hasta que se despeja y además pasa el tiempo. Es la protección más importante del sistema.</div></div>
+
+      <div class="q"><div class="qt"><i>03</i>¿Qué pasa si un objeto se queda parado frente al sensor?</div><div class="qa-a">A los cuatro segundos se marca como ignorado. Cuando se va, no se cuenta y la barrera se cierra. Así evitamos que una caja o una persona deje el sistema abierto para siempre.</div></div>
+
+      <div class="q y"><div class="qt"><i>04</i>¿Y si la barrera se queda abierta?</div><div class="qa-a">Se cierra sola a los quince segundos. Es una protección por si el sensor falla o alguien se queda en la entrada. No depende de que llegue otro carro.</div></div>
+
+      <div class="q"><div class="qt"><i>05</i>¿Por qué usaron millis y no delay?</div><div class="qa-a">Porque <b>delay</b> congela el programa y no podríamos leer el otro sensor ni los comandos. Con millis revisamos tiempos sin bloquear. La excepción es el movimiento del servo, que usa delay(700), y lo aceptamos porque dura menos de un segundo.</div></div>
+
+      <div class="q y"><div class="qt"><i>06</i>¿Cómo se calibra y por qué ocho medidas?</div><div class="qa-a">Al encender toma ocho medidas de cada sensor y promedia las válidas. Si detecta un objeto fijo cerca, baja el umbral para no confundirlo con un carro. Ocho medidas dan un fondo estable sin tardar demasiado.</div></div>
+
+      <div class="q"><div class="qt"><i>07</i>¿Qué pasa si se reinicia el Arduino?</div><div class="qa-a">El contador vuelve a tres porque está en RAM. Es la limitación que reconocemos y la mejora que planteamos: guardarlo en EEPROM para que sobreviva a un corte o un reinicio.</div></div>
+
+      <div class="q y"><div class="qt"><i>08</i>¿Se pueden detectar dos carros al mismo tiempo?</div><div class="qa-a">No. Cada sensor es de presencia: hay o no hay objeto. El sistema está pensado para un carro por vez en cada caseta; dos carros simultáneos en la misma entrada se verían como uno.</div></div>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>08 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P9 PREGUNTAS WEB / LÍMITES ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Preguntas difíciles · panel, límites y mejoras</div>
+      <div class="p"><b>09</b> / 12</div>
+    </div>
+    <h2>Si el profesor busca el punto débil</h2>
+    <div class="rule"><i></i><i></i></div>
+    <p class="small" style="margin-top:3mm"><b style="color:var(--blue)">Responde:</b> Zaid &nbsp;·&nbsp; <b style="color:#7a5a00">Apoyo:</b> Magdalena</p>
+
+    <div class="qa" style="margin-top:5mm">
+      <div class="q"><div class="qt"><i>01</i>¿Cómo se conecta una página HTML al Arduino?</div><div class="qa-a">Con la API <b>Web Serial</b> del navegador: se elige el puerto COM, se abre a 9600 baudios y se leen las líneas que manda el Arduino. No hay servidor ni internet; todo pasa por el cable USB.</div></div>
+
+      <div class="q y"><div class="qt"><i>02</i>¿Entonces es IoT?</div><div class="qa-a">No. Es local y por cable. Para ser IoT tendría que publicar en la nube o tener WiFi. Nuestro alcance era demonstrar la comunicación serial y la visualización, no la conexión remota.</div></div>
+
+      <div class="q"><div class="qt"><i>03</i>¿El panel controla el Arduino o solo lee?</div><div class="qa-a">Solo lee. Los botones de entrada y salida son de modo manual, para probar la interfaz sin la maqueta. El control real siempre lo tiene el Arduino; la web no le envía órdenes.</div></div>
+
+      <div class="q y"><div class="qt"><i>04</i>¿Qué pasa si se desconecta el USB?</div><div class="qa-a">La página deja de recibir datos y la placa se apaga porque se alimenta del mismo cable. Al reconectar, el contador arranca en tres y hay que volver a seleccionar el puerto.</div></div>
+
+      <div class="q"><div class="qt"><i>05</i>¿Distingue un carro de una persona?</div><div class="qa-a">No. Cualquier objeto que entre en el rango se cuenta como carro. Es una limitación real. Se mejoraría con sensores de peso, RFID o un haz infrarrojo que solo corte a la altura del vehículo.</div></div>
+
+      <div class="q y"><div class="qt"><i>06</i>¿Qué pasa si falla el sensor de salida?</div><div class="qa-a">Las plazas no se liberan y el sistema se queda en lleno. Por eso existen los comandos de reinicio y el modo manual: permiten corregir sin desarmar la maqueta.</div></div>
+
+      <div class="q"><div class="qt"><i>07</i>¿Por qué 9600 baudios y no más?</div><div class="qa-a">Porque las líneas son cortas y solo se envían cuando cambia el estado. 9600 es estable con el USB del Arduino y no necesita más ancho de banda. Subir la velocidad no mejoraría nada visible.</div></div>
+
+      <div class="q y"><div class="qt"><i>08</i>¿Qué mejorarían del proyecto?</div><div class="qa-a">Guardar el contador en EEPROM, poner un segundo sensor por caseta para conocer el sentido, alimentar el servo con fuente externa y avisar en la web si se pierde la conexión. Nada de eso cambia el diseño, solo lo hace más robusto.</div></div>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>09 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P10 GLOSARIO 1 ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Glosario · qué significa cada cosa</div>
+      <div class="p"><b>10</b> / 12</div>
+    </div>
+    <h2>TRIG, ECHO y compañía</h2>
+    <div class="rule"><i></i><i></i></div>
+
+    <div class="callout" style="margin-top:5mm">
+      <h4>La dupla que más preguntan</h4>
+      <p><b>TRIG</b> (trigger, disparo) es la salida del Arduino que ordena medir: un pulso de 10 µs. <b>ECHO</b> es la entrada que devuelve el tiempo de vuelo del sonido: un pulso cuyo ancho dura lo que tarda el eco. El programa mide ese ancho con <b>pulseIn</b> y lo convierte a centímetros dividiendo entre 58.</p>
+    </div>
+
+    <div class="glos" style="margin-top:5mm">
+      <div class="term"><b>TRIG <em>/trigger/</em></b><p>Pin de disparo. Sin el pulso de 10 µs el sensor no emite ultrasonido.</p></div>
+      <div class="term y"><b>ECHO <em>/eco/</em></b><p>Pin que recibe el eco. Su pulso dura el tiempo de ida y vuelta del sonido.</p></div>
+      <div class="term"><b>PWM <em>/pulse width modulation/</em></b><p>Modulación por ancho de pulso. El servo lee el ancho del pulso, no el voltaje: 450 µs lo llevan a un extremo y 2400 µs al otro.</p></div>
+      <div class="term y"><b>UART / serial</b><p>Comunicación asíncrona por dos cables (TX y RX). El Arduino y la PC hablan a 9600 baudios, 8 datos, sin paridad, 1 stop.</p></div>
+      <div class="term"><b>Baudios</b><p>Símbolos por segundo. A 9600 se transmiten unos 960 caracteres por segundo, más que suficiente para “Espacios libres: 3 de 3”.</p></div>
+      <div class="term y"><b>HC-SR04</b><p>Módulo ultrasónico de 40 kHz, rango de 2 a 400 cm, alimentación de 5 V. Tiene emisor, receptor y la electrónica de control.</p></div>
+      <div class="term"><b>Servomotor</b><p>Motor con control de posición. No gira libre: va a un ángulo y se queda ahí mientras recibe pulsos.</p></div>
+      <div class="term y"><b>Umbral</b><p>Distancia máxima para considerar que hay un carro. Arranca en 20 cm y baja si la calibración detecta un objeto fijo cerca.</p></div>
+      <div class="term"><b>Calibración</b><p>Medir el fondo ocho veces al encender para ajustar el umbral y no confundir una pared con un vehículo.</p></div>
+      <div class="term y"><b>millis()</b><p>Tiempo en milisegundos desde el encendido. Sirve para temporizar sin detener el programa, a diferencia de delay.</p></div>
+      <div class="term"><b>attach / detach</b><p>Conectar o desconectar el servo de la librería. Al desconectarlo deja de recibir pulsos y no vibra.</p></div>
+      <div class="term y"><b>Protoboard</b><p>Tablero de pruebas sin soldadura. Permite conectar los módulos y cambiar el cableado sin rehacer nada.</p></div>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>10 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P11 GLOSARIO 2 ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Glosario · electrónica y software</div>
+      <div class="p"><b>11</b> / 12</div>
+    </div>
+    <h2>Los términos que faltan</h2>
+    <div class="rule"><i></i><i></i></div>
+
+    <div class="glos" style="flex:0 0 auto;margin-top:5mm">
+      <div class="term"><b>Arduino UNO</b><p>Placa con ATmega328P, 16 MHz, 32 KB de flash y 2 KB de RAM. Se programa por USB y entrega 5 V.</p></div>
+      <div class="term y"><b>GPIO</b><p>Pines de entrada y salida. En el proyecto: sensores como entrada, servo y LED como salida.</p></div>
+      <div class="term"><b>D8, D9, A0…</b><p>Nombres de los pines. D es digital y A es analógico, aunque A0 también funciona como digital.</p></div>
+      <div class="term y"><b>LED</b><p>Diodo que emite luz. Necesita una resistencia en serie para limitar la corriente; sin ella se quema.</p></div>
+      <div class="term"><b>Resistencia</b><p>Limita el paso de corriente. En los LED evita que pidan más de lo que el pin puede entregar.</p></div>
+      <div class="term y"><b>GND / VCC</b><p>Tierra y alimentación. Todos los módulos comparten GND; sin esa referencia la señal no se entiende.</p></div>
+      <div class="term"><b>pulseIn()</b><p>Función que mide cuánto dura un pulso en un pin. Es la que convierte el ECHO en un número de microsegundos.</p></div>
+      <div class="term y"><b>Debounce</b><p>Filtrar lecturas para no tomar por bueno un cambio momentáneo. Acá son tres lecturas seguidas.</p></div>
+      <div class="term"><b>Estado / struct</b><p>El programa guarda por sensor su umbral, su última medida y sus contadores. Eso permite tratarlos por separado.</p></div>
+      <div class="term y"><b>Firmware</b><p>El programa que vive en el Arduino. Se carga una vez y se ejecuta solo al encender.</p></div>
+      <div class="term"><b>COM / USB</b><p>Puerto virtual que crea el cable USB. El navegador y el monitor serial se conectan ahí.</p></div>
+      <div class="term y"><b>Modo manual</b><p>Botones de Parko que registran entradas y salidas sin el Arduino, para probar la interfaz.</p></div>
+    </div>
+
+    <div class="callout" style="margin-top:5mm">
+      <h4>Ojo con estas dos confusiones</h4>
+      <p><b>No es lo mismo distancia que presencia:</b> el sistema no mide cuánto mide el carro, solo decide si hay algo entre 2 y 20 cm. <b>No es lo mismo serial que WiFi:</b> el panel funciona por cable, no por internet.</p>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>11 / 12</span></div>
+  </div>
+</section>
+
+<!-- ================= P12 NÚMEROS + RESCATE ================= -->
+<section class="page">
+  <div class="page-body">
+    <div class="ph">
+      <div class="k"><i></i>Chuleta final</div>
+      <div class="p"><b>12</b> / 12</div>
+    </div>
+    <h2>Números clave y frases de rescate</h2>
+    <div class="rule"><i></i><i></i></div>
+
+    <div class="sec" style="gap:5mm">
+      <div class="big-nums">
+        <div class="bn"><b style="color:var(--blue)">3</b><span>Plazas</span></div>
+        <div class="bn"><b style="color:var(--blue)">2</b><span>Sensores</span></div>
+        <div class="bn"><b>20</b><span>cm de alcance</span></div>
+        <div class="bn"><b>9600</b><span>Baudios</span></div>
+        <div class="bn"><b style="color:#a97d00">450–2400</b><span>µs del servo</span></div>
+        <div class="bn"><b style="color:#a97d00">5 s</b><span>Bloqueo</span></div>
+        <div class="bn"><b style="color:#a97d00">3</b><span>Lecturas</span></div>
+        <div class="bn"><b style="color:#a97d00">58</b><span>Divisor µs→cm</span></div>
+      </div>
+
+      <div class="glass" style="padding:5mm 6mm">
+        <h4 style="font-size:10pt;margin-bottom:3mm">Los cinco datos que no podés olvidar</h4>
+        <table>
+          <tbody>
+            <tr><td style="width:52mm"><b>Entrada</b></td><td>D8 / D9 · TRIG / ECHO</td></tr>
+            <tr><td><b>Salida</b></td><td>D7 / D6 · TRIG / ECHO</td></tr>
+            <tr><td><b>Servo</b></td><td>D5 · pulso de 450 a 2400 µs · 0° cerrado, 90° abierto</td></tr>
+            <tr><td><b>LED</b></td><td>Rojo en A0 (lleno) · blanco en D3 (hay espacio)</td></tr>
+            <tr><td><b>Cuenta</b></td><td>Resta al entrar, suma al salir, nunca pasa de 3 ni baja de 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid2">
+        <div class="callout">
+          <h4>Si no sabés la respuesta</h4>
+          <p>“Ese detalle no lo medimos en el proyecto. Lo que sí puedo asegurar es que el sistema cuenta con tres lecturas y bloquea el sensor para no duplicar.”</p>
+        </div>
+        <div class="callout">
+          <h4>Si te piden una prueba</h4>
+          <p>Abrí el monitor serial y mandá <b>t</b> para mover la barrera, <b>f</b> para llenar, <b>r</b> para reiniciar. Son las tres que se ven al instante.</p>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:4mm 6mm">
+        <h4 style="font-size:9.5pt;margin-bottom:2mm">Checklist de 30 segundos antes de pasar</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 6mm">
+          <p class="small">□ Maqueta conectada y barrera cerrada</p>
+          <p class="small">□ Parko abierto y puerto COM seleccionado</p>
+          <p class="small">□ Monitor serial a 9600 baudios</p>
+          <p class="small">□ Un carrito a mano para la demostración</p>
+          <p class="small">□ Diapositivas en pantalla completa</p>
+          <p class="small">□ Guion impreso o en el celular</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer"><span><b>Parko</b> · Guion de exposición</span><span>12 / 12</span></div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
